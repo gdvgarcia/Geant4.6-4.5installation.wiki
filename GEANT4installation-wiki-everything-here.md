@@ -1,6 +1,6 @@
 ## Welcome to the GEANT4installation!
 
-This is a step by step tutorial that show how to open the GEANT4 10.5-  in a CentOS 7 (my CentOS 7 PC is totally new). So this is all you need to do to get the GEANT4 10.5- no many advanced features - in your machine.
+This is a step by step tutorial that show how to install the GEANT4 10.5 and 10.6  in a CentOS 7 (my CentOS 7 PC is totally new). So this is all you need to do to get the GEANT4 10.5 and 10.6 - with not so many advanced features - in your machine. Ps. G4 10.01p03 did not work so well with this procedure and it has also more requirements, so I would not recommend to follow this tutorial for that version.
 
 If you want only the commands to put in your terminal, you can go to the code in this repertory.
 
@@ -15,6 +15,8 @@ $ gcc --version
 If you have to update you GNU follow the next section guide. If not, just jump next section.
 
 ### GNU Compiler Collection updating
+
+### For GEANT4 10.5 - the latest version way is just after this one
 
 Log as root and check if you have all necessary packages for the updating.
 
@@ -82,6 +84,44 @@ $ gcc --version
 
 You should be good to go.
 
+### For GEANT4 10.6 - the latest version way is just after this one
+
+Log as root and check if you have all necessary packages for the updating.
+
+$ ssh root@IP_Address -p Port_number
+
+(to find your IP address try :
+
+$ hostname -I
+
+take the first one (there might be more than one if you are using a virtual machine and they are separated by blank space. The port number can be found with
+
+$ getent services ssh
+
+The number that appears in the text line after the command will be your port number.)
+
+$ yum -y update
+
+This may take a few minutes.
+
+Now install the repertory where you can get the latest versions of the GCC : 
+
+$ sudo yum install centos-release-scl
+
+Now download the GCC (here I choose the version 7, but you are free to take the 9 or 6 or etc. if you want) : 
+
+$ sudo yum install devtoolset-7
+
+To enable the GCC version use this : 
+
+$ scl enable devtoolset-7 bash
+
+For every new terminal, GCC will come back to the official CentOS 7 version, so you have to enable again if you want to use a newer version. Check if everything work fine with : 
+
+$ gcc --version
+
+You should be good to go.
+
 ### GNU maker version
 
 First check that you have a GNU maker 4.3 or higher with the command :
@@ -130,7 +170,7 @@ Now, just verify if you have it updated with :
 
 $ make --version
 
-Exit the root user and close your terminal. Check your version again. If not updated, repeat the procedure again without loging as root this time and with a little change that is : 
+Exit the root user and close your terminal. Check your version again. If not updated, repeat the procedure again without logging as root this time and with a little change that is : 
 
 $ sudo make install
 
@@ -147,6 +187,8 @@ $ sudo yum install expat-devel
 $ sudo yum install zlib
 
 $ sudo yum install zlib-devel
+
+$ sudo yum -y install bzip2
 
 $ sudo yum install xerces-c 
 
@@ -167,13 +209,15 @@ $ sudo yum install freeglut-devel
 
 ## Building the GEANT 4
 
-Download the source at https://geant4.web.cern.ch/support/download_archive - Geant4 10.5 - GNU or Linux tar format, compressed using gzip (32.8Mb, 34413415 bytes). Create a directory where to put the downloaded source :
+Download the source at https://geant4.web.cern.ch/support/download_archive - Geant4 10.5 (or 10.6 if you want, but remember to replace 5 with 6 in the following commands) - GNU or Linux tar format (32.8Mb, 34413415 bytes). Create a directory where to put the downloaded source :
 
 $ mkdir geant4
 
 Put your downloaded source there and then in your terminal : 
 
 $ cd geant4
+
+Decompress the file : 
 
 $ tar xvf geant4.10.05.p01.tar.gz
 
@@ -225,10 +269,6 @@ http://geant4-userdoc.web.cern.ch/geant4-userdoc/UsersGuides/InstallationGuide/h
 
 Here you can find how to create the simple example B1 that comes already with the Geant4 download.
 
-To be able to make videos from your simulation, download (not working so well):
-
-https://linuxize.com/post/how-to-install-ffmpeg-on-centos-7/
-
 Good luck with your simulation!
 
 ### My sources :
@@ -237,49 +277,15 @@ https://linuxhostsupport.com/blog/how-to-install-gcc-on-centos-7/
 
 http://geant4-userdoc.web.cern.ch/geant4-userdoc/UsersGuides/InstallationGuide/html/
 
+https://linuxize.com/post/how-to-install-gcc-compiler-on-centos-7/
+
 https://www.youtube.com/watch?v=dVF1MWGEcxg
 
 
 And this is the way I installed, so I tested that it works.
 
-Remember it can get outdated. April 2020 (last test).
+Remember that it can get outdated. 
+
+Last test : April 2020.
 
 Keywords : Download geant4 for Centos 7. install geant4 for Centos 7. dowloading geant4 for Centos 7. build geant4 for Centos 7 . building geant4 for Centos 7. geant4 in for Centos 7. Full download geant4 explanation.
-
-$ sudo yum localinstall Coin3-3.1.3-16.sdl7.x86_64.rpm
-
-$ sudo yum localinstall Coin3-3.1.3-16.sdl7.x86_64.rpm
-
-$ sudo yum localinstall SoXt-devel-1.3.0-1.sdl7.1.x86_64.rpm
-
-$ sudo yum install qt5-qtbase
-
-$ sudo yum install qt5-designer
-
-$ sudo yum install qt
-
-$ sudo yum install qt-x11
-
-$ sudo yum install libglvnd-opengl
-
-$ sudo yum install mesa-libGL
-
-$ sudo yum install mesa-libGL-devel
-
-$ sudo yum install perl-OpenGL
-
-
-https://www.cyberciti.biz/faq/installing-rhel-epel-repo-on-centos-redhat-7-x/
-
-https://centos.pkgs.org/7/springdale-computational-x86_64/SoXt-1.3.0-1.sdl7.1.x86_64.rpm.html
-
-https://centos.pkgs.org/7/epel-aarch64/Coin3-3.1.3-16.el7.aarch64.rpm.html
-
-https://centos.pkgs.org/7/springdale-computational-x86_64/SoXt-devel-1.3.0-1.sdl7.1.x86_64.rpm.html
-
-https://stackoverflow.com/questions/36327805/how-to-install-gcc-5-3-with-yum-on-centos-7-2
-
-https://linuxize.com/post/how-to-install-gcc-compiler-on-centos-7/
-
-sudo yum install devtoolset-9-toolchain
-scl enable devtoolset-9 bash
