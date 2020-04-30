@@ -16,7 +16,7 @@ If you have to update you GNU follow the next section guide. If not, just jump n
 
 ### GNU Compiler Collection updating
 
-### For GEANT4 10.5 - the latest version way is just after this one
+### GCC for GEANT4 10.5 - the 10.6 version way is just after this sub-section
 
 Log as root and check if you have all necessary packages for the updating.
 
@@ -84,7 +84,7 @@ $ gcc --version
 
 You should be good to go.
 
-### For GEANT4 10.6 - the latest version way is just after this one
+### GCC for GEANT4 10.6 
 
 Log as root and check if you have all necessary packages for the updating.
 
