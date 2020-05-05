@@ -263,6 +263,16 @@ Assuming you are at /home/[insert-here-your-user-name]/geant4/geant4.10.05-insta
 
 $ . geant4.sh
 
+Or you can make it possible to open the application at the terminal always editing the bashrc with : 
+
+$ gedit ~/.bashrc
+
+Then add this line of code to a new last line of the bash document : 
+
+$ source /home/[insert-here-your-user-name]/geant4/geant4.10.05-install/geant4.sh
+
+Save the document and close the terminal.
+
 Now you can try to run your first examples to test your Geant4 : 
 
 http://geant4-userdoc.web.cern.ch/geant4-userdoc/UsersGuides/InstallationGuide/html/quickstart.html
