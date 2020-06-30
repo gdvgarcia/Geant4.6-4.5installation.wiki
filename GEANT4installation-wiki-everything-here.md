@@ -8,6 +8,36 @@ This was created and tested in April 2020.
 
 ##  Prerequisites
 
+( check if you have a cmake in your machine. To update your cmake follow these steps : 
+
+### Updating cmake version
+
+(If you have to update your cmake follow this instructions (here we will update to cmake 3.15.0) : 
+
+$ cd --
+
+$ wget https://cmake.org/files/v3.15/cmake-3.15.0.tar.gz
+
+$ tar -zxvf cmake-3.15.0.tar.gz
+
+$ cd cmake-3.15.0
+
+$ sudo ./bootstrap --prefix=/usr/local
+
+This may take a while.
+
+$ sudo make
+
+$ sudo make install
+
+$ vi ~/.bash_profile PATH=/usr/local/bin:$PATH:$HOME/bin
+
+Close your terminal. Open it again and check the version :
+
+$ cmake --version
+
+you're now with a good version of the cmake.)
+
 First check that you have a GNU Compiler Collection 4.9.3 or higher with the command :
 
 $ gcc --version
